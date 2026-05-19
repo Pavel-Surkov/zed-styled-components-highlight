@@ -1,2 +1,5 @@
 /target
 *.local
+
+# Zed-built grammar cache (declared in extension.toml, fetched by Zed)
+/grammars
