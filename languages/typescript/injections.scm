@@ -33,6 +33,21 @@
  ; leave the next fragment starting with a dangling `;`, which tree-sitter-css
  ; turns into an ERROR that swallows highlighting for the rest of the block.
  (#set! injection.combined))
+
+; A tag carrying a *bare type-reference* generic -- styled.div<Props>`...` --
+; is NOT a call_expression. tree-sitter-typescript's tagged-template rule has
+; no type_arguments slot and `styled.div<Props>` is ambiguous with a
+; comparison, so the GLR parser resolves it as the chain
+; `(styled.div < Props) > `...``: an outer binary_expression whose right
+; operand is the template_string. Match that shape so typed props still get
+; CSS. (The inline-object form styled.div<{ ... }>`...` keeps working through
+; the call_expression rule above, via grammar error-recovery.)
+((binary_expression
+   right: (template_string
+     (string_fragment) @injection.content)) @_styled
+ (#match? @_styled "^(styled|css|keyframes|createGlobalStyle)\\b")
+ (#set! injection.language "css")
+ (#set! injection.combined))
 ; ---------------------------------------------------------------------------
 
 (call_expression
