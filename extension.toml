@@ -2,6 +2,7 @@ id = "styled-components-highlight"
 name = "styled-components Highlight"
 version = "0.0.1"
 schema_version = 1
+min_zed_version = "1.2.6"
 authors = ["Pavel Surkov <surkovv.pavel@gmail.com>"]
 description = "CSS syntax highlighting inside styled-components tagged templates."
 repository = "https://github.com/Pavel-Surkov/zed-styled-components"
