@@ -23,7 +23,12 @@
    arguments: (template_string
      (string_fragment) @injection.content))
  (#match? @_styled "^(styled|css|keyframes|createGlobalStyle)\\b")
- (#set! injection.language "css"))
+ (#set! injection.language "css")
+ ; Join every string_fragment of the template into ONE css parse so an
+ ; interpolation splitting a declaration (e.g. `transition: ${fn};`) does not
+ ; leave the next fragment starting with a dangling `;`, which tree-sitter-css
+ ; turns into an ERROR that swallows highlighting for the rest of the block.
+ (#set! injection.combined))
 ; ---------------------------------------------------------------------------
 
 (call_expression
