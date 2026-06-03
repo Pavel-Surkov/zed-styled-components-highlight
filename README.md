@@ -1,8 +1,11 @@
-# styled-components Highlight for Zed
+# styled-components Highlight for Zed (no-TSX)
 
 CSS syntax highlighting inside [styled-components](https://styled-components.com/) tagged template literals for the [Zed](https://zed.dev) editor — including the typed-props forms (`styled.div<Props>`) that Zed's built-in queries miss.
 
 Out of the box, Zed highlights the CSS in a plain `` styled.div`...` `` but drops it the moment you add a generic type argument. This extension fixes that, so the CSS in your styled-components stays highlighted regardless of how the component is typed.
+
+> [!IMPORTANT]
+> This is the **no-TSX** variant. It re-registers only TypeScript and JavaScript, leaving `.tsx` to Zed's built-in handling so `tailwindcss-language-server` IntelliSense keeps working in `.tsx` files. Write your styled-components in `.ts` files to get the CSS highlighting. If you also want highlighting in `.tsx` (at the cost of Tailwind IntelliSense there), use the `main` branch.
 
 ## Features
 
@@ -12,7 +15,7 @@ Out of the box, Zed highlights the CSS in a plain `` styled.div`...` `` but drop
     - `` styled(Base)<Props>`...` ``
     - `` styled.div.attrs<Props>(...)`...` `` and `.attrs` / `.withConfig` chains
 - Interpolations no longer break highlighting — `` `transition: ${fn};` `` and nested rules below it stay fully highlighted.
-- Works in TypeScript (`.ts`, `.cts`, `.mts`), TSX (`.tsx`), and JavaScript (`.js`, `.jsx`, `.mjs`, `.cjs`).
+- Works in TypeScript (`.ts`, `.cts`, `.mts`) and JavaScript (`.js`, `.jsx`, `.mjs`, `.cjs`). `.tsx` is intentionally left to Zed's built-in handling.
 - Keeps every other built-in injection (HTML/SQL/GraphQL tagged templates, JSDoc, Angular component templates, `/* css */` comment tags, etc.) — nothing from Zed's defaults is lost.
 
 ## Requirements
@@ -43,13 +46,13 @@ git clone https://github.com/Pavel-Surkov/zed-styled-components.git
 In Zed, run `zed: install dev extension` from the command palette and select the cloned directory. Zed fetches and builds the pinned tree-sitter grammar on first install.
 
 > [!NOTE]
-> This extension re-registers the TypeScript, TSX, and JavaScript languages. Disable any other extension that does the same to avoid conflicts.
+> This extension re-registers the TypeScript and JavaScript languages. Disable any other extension that does the same to avoid conflicts.
 
 ## Usage
 
 Just write styled-components as usual — the CSS is highlighted automatically:
 
-```tsx
+```ts
 interface Props {
 	$color: string;
 }
@@ -86,7 +89,7 @@ After updating the extension, run `zed: reload extensions` and reopen the file t
 
 Zed has no additive cross-extension grammar injection (unlike VS Code's TextMate `injectTo`), so the only way to add an injection to a built-in language is to re-register that language with its own query set. This extension ships:
 
-- The verbatim Zed `config.toml` and `highlights.scm` for TypeScript / TSX / JavaScript.
+- The verbatim Zed `config.toml` and `highlights.scm` for TypeScript / JavaScript.
 - A custom `injections.scm` that adds the styled-components CSS patterns the built-ins miss.
 
 The grammar is pinned to the exact [`zed-industries/tree-sitter-typescript`](https://github.com/zed-industries/tree-sitter-typescript) revision Zed itself builds, so highlighting stays consistent with the editor.
@@ -110,7 +113,7 @@ Validate query changes against the pinned grammar before publishing:
 
 ```sh
 npm i tree-sitter-cli@0.25 "github:zed-industries/tree-sitter-typescript#<rev>"
-cd node_modules/tree-sitter-typescript/typescript   # or tsx
+cd node_modules/tree-sitter-typescript/typescript
 tree-sitter query <path-to>/languages/typescript/injections.scm <sample.ts>
 ```
 

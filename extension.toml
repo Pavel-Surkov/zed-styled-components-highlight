@@ -8,11 +8,17 @@ description = "CSS syntax highlighting inside styled-components tagged templates
 repository = "https://github.com/Pavel-Surkov/zed-styled-components-highlight"
 
 # Zed has no additive cross-extension grammar injection (unlike VS Code's
-# TextMate `injectTo`), so this extension re-registers TypeScript / TSX /
-# JavaScript on top of the built-ins using the SAME grammar Zed itself builds
-# (the zed-industries tree-sitter-typescript fork, pinned to the rev Zed uses),
-# so vendored highlights/config node names stay in sync. Only injections.scm
-# is modified, to add the styled-components patterns the built-in query misses.
+# TextMate `injectTo`), so this extension re-registers TypeScript / JavaScript
+# on top of the built-ins using the SAME grammar Zed itself builds (the
+# zed-industries tree-sitter-typescript fork, pinned to the rev Zed uses), so
+# vendored highlights/config node names stay in sync. Only injections.scm is
+# modified, to add the styled-components patterns the built-in query misses.
+#
+# The TSX *language* is intentionally NOT re-registered (no languages/tsx/), so
+# Zed's built-in TSX handling — and tailwindcss-language-server IntelliSense in
+# .tsx files — is left untouched. Write styled-components in .ts files to get
+# the CSS highlighting. The tsx *grammar* below is still declared because the
+# JavaScript language uses it to parse JSX (same as Zed's own javascript).
 
 [grammars.typescript]
 repository = "https://github.com/zed-industries/tree-sitter-typescript"
